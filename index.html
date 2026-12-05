@@ -3,429 +3,79 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#f3efe6">
-  <title>VodeeStudio · 东京的一人工作室</title>
-  <meta name="description" content="Oscar（Sioscar）在东京的个人创作室。影像与 VR、MMD、游戏、3D 打印，以及网站。KINEO.jp 与 flymedia.co.jp 正在进行。">
-  <meta property="og:title" content="VodeeStudio · 东京的一人工作室">
-  <meta property="og:description" content="Oscar（Sioscar）在东京的个人创作室。影像与 VR、MMD、游戏、3D 打印，以及网站。KINEO.jp 与 flymedia.co.jp 正在进行。">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#07060a">
+  <title>VODEE</title>
+  <meta name="description" content="VodeeStudio">
+  <meta property="og:title" content="VODEE">
+  <meta property="og:description" content="VodeeStudio">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="ja_JP">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,560;0,9..144,640;1,9..144,560&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+JP:wght@600&family=Noto+Serif+SC:wght@600&family=Outfit:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Noto+Sans+JP:wght@500;700&family=Noto+Sans+SC:wght@500;700&family=Outfit:wght@500;600&display=swap">
+  <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
-  <a class="skip" href="#content" data-i18n="skip">跳到正文</a>
+  <a class="skip" href="#mark" data-i18n="home.skip">跳到标记</a>
+  <canvas id="stage" class="stage" aria-hidden="true"></canvas>
+  <div id="trail" class="trail" aria-hidden="true"></div>
 
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <!-- Logo slot: when the old mark arrives, replace the dashed box with
-           <img class="logo" src="assets/logo.svg" alt=""> and delete .brand-note
-           if the picture already says the name. -->
-      <div class="brand">
-        <a class="brand-link" href="#top">
-          <span class="logo-slot" aria-hidden="true">LOGO</span>
-          <span class="brand-type">
-            <span class="brand-name">VodeeStudio</span>
-            <span class="brand-note" data-i18n="logo.note">标志待放入</span>
-          </span>
-        </a>
-      </div>
-
-      <nav id="nav-panel" class="nav-panel" data-i18n-aria="nav.aria" aria-label="主要">
-        <a href="#works" data-i18n="nav.works">作品</a>
-        <a href="#about" data-i18n="nav.about">关于</a>
-        <a href="#lab" data-i18n="nav.lab">实验</a>
-        <a href="#contact" data-i18n="nav.contact">联络</a>
-      </nav>
-
-      <div class="header-tools">
-        <div class="lang" role="group" aria-label="Language">
-          <button type="button" data-lang="zh" aria-pressed="true">中文</button>
-          <button type="button" data-lang="ja" aria-pressed="false">日本語</button>
-        </div>
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel">
-          <span class="nav-toggle-label">菜单</span>
-        </button>
-      </div>
+  <header class="top">
+    <nav class="nav" data-i18n-aria="home.nav.aria" aria-label="入口">
+      <a href="v1/#works" data-i18n-aria="home.nav.works" aria-label="作品"><span data-i18n="home.nav.works" data-scramble>作品</span></a>
+      <a href="v1/#about" data-i18n-aria="home.nav.resume" aria-label="简历"><span data-i18n="home.nav.resume" data-scramble>简历</span></a>
+      <a href="v1/#lab" data-i18n-aria="home.nav.lab" aria-label="实验室"><span data-i18n="home.nav.lab" data-scramble>实验室</span></a>
+    </nav>
+    <div class="lang" role="group" data-i18n-aria="home.lang.aria" aria-label="语言">
+      <button type="button" data-lang="zh" aria-pressed="true">中</button>
+      <button type="button" data-lang="ja" aria-pressed="false">日</button>
     </div>
   </header>
 
-  <main id="content" tabindex="-1">
-    <section class="hero" id="top">
-      <div class="wrap">
-        <div class="hero-copy">
-          <p class="kicker"><span class="kicker-mark" aria-hidden="true"></span><span data-i18n="hero.kicker">东京 · 一人工作室</span></p>
-          <h1>
-            <span data-i18n="hero.title1">把影像、物件和网页，</span>
-            <span data-i18n="hero.title2">放在同一张工作台上。</span>
-          </h1>
-        </div>
-        <div class="hero-grid">
-          <div class="hero-aside">
-            <p class="lede" data-i18n="hero.lede">VodeeStudio 是 Oscar（Sioscar）在东京的个人创作室。这个名字是他在大学学影像和视频制作时取的。一个人，做的事情很杂：后期、VR、动画、游戏、3D 打印，还有给别人做的网站。</p>
-            <p class="hero-now" data-i18n="hero.now">眼下在 Fly Media 协助日本电视台做中文内容，同时准备发布 KINEO.jp，并重新打理 flymedia.co.jp。</p>
-            <div class="hero-actions">
-              <a class="button" href="#works" data-i18n="hero.ctaWorks">看作品</a>
-              <a class="button button-ghost" href="#contact" data-i18n="hero.ctaContact">联络</a>
-            </div>
-          </div>
-
-        <aside class="plate" data-i18n-aria="plate.aria" aria-label="工作室目录">
-          <p class="kicker"><span class="kicker-mark" aria-hidden="true"></span><span data-i18n="plate.kicker">目录</span></p>
-          <h2 data-i18n="plate.title">五件事，一张桌子</h2>
-          <p class="plate-note" data-i18n="plate.note">页眉左上角的虚线框，是留给旧版 VodeeStudio 标志的。文件还没到，先用文字顶着。</p>
-          <ol class="disc-list">
-            <li><a href="#works" data-jump-filter="video"><span class="disc-index">01</span><span class="disc-label" data-i18n="disc.video">影像与 VR</span></a></li>
-            <li><a href="#works" data-jump-filter="anim"><span class="disc-index">02</span><span class="disc-label" data-i18n="disc.anim">动画 / MMD</span></a></li>
-            <li><a href="#works" data-jump-filter="game"><span class="disc-index">03</span><span class="disc-label" data-i18n="disc.game">游戏与实时</span></a></li>
-            <li><a href="#works" data-jump-filter="print"><span class="disc-index">04</span><span class="disc-label" data-i18n="disc.print">3D 打印与制作</span></a></li>
-            <li><a href="#works" data-jump-filter="web"><span class="disc-index">05</span><span class="disc-label" data-i18n="disc.web">网站与开发</span></a></li>
-          </ol>
-          <p class="plate-foot" data-i18n="plate.foot">正文用中文写的。可以切换日文。英文版以后再加。</p>
-        </aside>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="works" aria-labelledby="works-title">
-      <div class="wrap">
-        <header class="section-head">
-          <p class="kicker"><span class="kicker-mark" aria-hidden="true"></span><span data-i18n="works.kicker">作品</span></p>
-          <div class="section-head-row">
-            <h2 id="works-title" data-i18n="works.title">缺的，都写在卡片上。</h2>
-            <p class="count" id="works-count" aria-live="polite">显示 9 件</p>
-          </div>
-          <p class="lede" data-i18n="works.lede">图都是占位。还没有成片或照片的，状态写成「待补」。现在能打开的，是准备上线的 KINEO.jp，和正在用的 flymedia.co.jp。</p>
-          <div class="filters" role="group" data-i18n-aria="filter.aria" aria-label="按工种筛选作品" aria-controls="work-grid">
-            <button type="button" data-filter="all" aria-pressed="true" data-i18n="filter.all">全部</button>
-            <button type="button" data-filter="video" aria-pressed="false" data-i18n="disc.video">影像与 VR</button>
-            <button type="button" data-filter="anim" aria-pressed="false" data-i18n="disc.anim">动画 / MMD</button>
-            <button type="button" data-filter="game" aria-pressed="false" data-i18n="disc.game">游戏与实时</button>
-            <button type="button" data-filter="print" aria-pressed="false" data-i18n="disc.print">3D 打印与制作</button>
-            <button type="button" data-filter="web" aria-pressed="false" data-i18n="disc.web">网站与开发</button>
-          </div>
-        </header>
-
-        <div class="work-grid" id="work-grid">
-          <article class="card featured" data-discipline="web" aria-labelledby="work-kineo-title">
-            <div class="frame is-placeholder">
-              <img src="assets/placeholders/kineo.svg" alt="" width="800" height="500">
-              <span class="frame-tag" data-i18n="badge.ph">占位图</span>
-            </div>
-            <div class="card-body">
-              <p class="meta">
-                <span data-i18n="disc.web">网站与开发</span>
-                <span class="dot" aria-hidden="true">·</span>
-                <span>2026</span>
-                <span class="chip chip-soon" data-i18n="badge.soon">即将上线</span>
-              </p>
-              <h3 id="work-kineo-title">KINEO.jp</h3>
-              <p data-i18n="work.kineo.body">影像和图片的授权站，正在准备上线。素材来源包括东方 IC、图虫和新华社日本。</p>
-              <p class="card-link"><a href="https://kineo.jp" target="_blank" rel="noopener noreferrer"><span data-i18n="link.site">打开网站</span><span class="vh" data-i18n="link.newtab">（在新标签页打开）</span></a></p>
-            </div>
-          </article>
-
-          <article class="card" data-discipline="web" aria-labelledby="work-fly-title">
-            <div class="frame is-placeholder">
-              <img src="assets/placeholders/flymedia.svg" alt="" width="800" height="500">
-              <span class="frame-tag" data-i18n="badge.ph">占位图</span>
-            </div>
-            <div class="card-body">
-              <p class="meta">
-                <span data-i18n="disc.web">网站与开发</span>
-                <span class="dot" aria-hidden="true">·</span>
-                <span>2026</span>
-                <span class="chip chip-live" data-i18n="badge.live">可访问</span>
-              </p>
-              <h3 id="work-fly-title">flymedia.co.jp</h3>
-              <p data-i18n="work.fly.body">重新设计，并负责日常运营。Fly Media 是他现在的工作单位。</p>
-              <p class="card-link"><a href="https://flymedia.co.jp" target="_blank" rel="noopener noreferrer"><span data-i18n="link.site">打开网站</span><span class="vh" data-i18n="link.newtab">（在新标签页打开）</span></a></p>
-            </div>
-          </article>
-
-          <article class="card" data-discipline="video" aria-labelledby="work-vr-title">
-            <div class="frame is-placeholder">
-              <img src="assets/placeholders/vr.svg" alt="" width="800" height="500">
-              <span class="frame-tag" data-i18n="badge.ph">占位图</span>
-            </div>
-            <div class="card-body">
-              <p class="meta">
-                <span data-i18n="disc.video">影像与 VR</span>
-                <span class="dot" aria-hidden="true">·</span>
-                <span>2016</span>
-                <span class="chip" data-i18n="badge.missing">待补</span>
-              </p>
-              <h3 id="work-vr-title" data-i18n="work.vr.title">VR 真人秀后期</h3>
-              <p data-i18n="work.vr.body">2016 年，常被叫做「VR 元年」。参与过一档 VR 真人秀的后期。成片、职务和更多背景还没放上来。</p>
-            </div>
-          </article>
-
-          <article class="card" data-discipline="video" aria-labelledby="work-tv-title">
-            <div class="frame is-placeholder">
-              <img src="assets/placeholders/tv.svg" alt="" width="800" height="500">
-              <span class="frame-tag" data-i18n="badge.ph">占位图</span>
-            </div>
-            <div class="card-body">
-              <p class="meta">
-                <span data-i18n="disc.video">影像与 VR</span>
-                <span class="dot" aria-hidden="true">·</span>
-                <span data-i18n="time.now">现在</span>
-                <span class="chip" data-i18n="badge.ongoing">进行中</span>
-              </p>
-              <h3 id="work-tv-title" data-i18n="work.tv.title">电视台的中文内容</h3>
-              <p data-i18n="work.tv.body">在 Fly Media 协助日本电视台做中文内容：企划、现场协调和制作。拍摄在中国大陆和台湾。个人成片待补。</p>
-              <p class="card-link"><a href="https://flymedia.co.jp" target="_blank" rel="noopener noreferrer"><span data-i18n="link.company">公司网站</span><span class="vh" data-i18n="link.newtab">（在新标签页打开）</span></a></p>
-            </div>
-          </article>
-
-          <article class="card" data-discipline="anim" aria-labelledby="work-mmd-title">
-            <div class="frame is-placeholder">
-              <img src="assets/placeholders/mmd.svg" alt="" width="800" height="500">
-              <span class="frame-tag" data-i18n="badge.ph">占位图</span>
-            </div>
-            <div class="card-body">
-              <p class="meta">
-                <span data-i18n="disc.anim">动画 / MMD</span>
-                <span class="dot" aria-hidden="true">·</span>
-                <span>2018</span>
-                <span class="chip" data-i18n="badge.missing">待补</span>
-              </p>
-              <h3 id="work-mmd-title" data-i18n="work.mmd.title">MMD 动画</h3>
-              <p data-i18n="work.mmd.body">2018 年开始做 MMD（MikuMikuDance）。角色、曲目和成片都还没整理进这个网站。</p>
-            </div>
-          </article>
-
-          <article class="card" data-discipline="game" aria-labelledby="work-game-title">
-            <div class="frame is-placeholder">
-              <img src="assets/placeholders/game.svg" alt="" width="800" height="500">
-              <span class="frame-tag" data-i18n="badge.ph">占位图</span>
-            </div>
-            <div class="card-body">
-              <p class="meta">
-                <span data-i18n="disc.game">游戏与实时</span>
-                <span class="dot" aria-hidden="true">·</span>
-                <span data-i18n="time.study">硕士</span>
-                <span class="chip" data-i18n="badge.missing">待补</span>
-              </p>
-              <h3 id="work-game-title" data-i18n="work.game.title">游戏制作，数字好莱坞</h3>
-              <p data-i18n="work.game.body">语言学校之后，在数字好莱坞（Digital Hollywood）读了游戏制作硕士，学的是游戏引擎和 3D 打印。课题和作品集还没放上来。</p>
-            </div>
-          </article>
-
-          <article class="card" data-discipline="print" aria-labelledby="work-p1-title">
-            <div class="frame is-placeholder">
-              <img src="assets/placeholders/print-first.svg" alt="" width="800" height="500">
-              <span class="frame-tag" data-i18n="badge.ph">占位图</span>
-            </div>
-            <div class="card-body">
-              <p class="meta">
-                <span data-i18n="disc.print">3D 打印与制作</span>
-                <span class="dot" aria-hidden="true">·</span>
-                <span>2018</span>
-                <span class="chip" data-i18n="badge.missing">待补</span>
-              </p>
-              <h3 id="work-p1-title" data-i18n="work.p1.title">第一次 3D 打印</h3>
-              <p data-i18n="work.p1.body">和 MMD 同一年，第一次接触 3D 打印。当时的机器和成品还没有照片。</p>
-            </div>
-          </article>
-
-          <article class="card" data-discipline="print" aria-labelledby="work-p2-title">
-            <div class="frame is-placeholder">
-              <img src="assets/placeholders/print-bench.svg" alt="" width="800" height="500">
-              <span class="frame-tag" data-i18n="badge.ph">占位图</span>
-            </div>
-            <div class="card-body">
-              <p class="meta">
-                <span data-i18n="disc.print">3D 打印与制作</span>
-                <span class="dot" aria-hidden="true">·</span>
-                <span data-i18n="time.ongoing">持续</span>
-                <span class="chip" data-i18n="badge.missing">待补</span>
-              </p>
-              <h3 id="work-p2-title" data-i18n="work.p2.title">有用的小东西，和一些实验</h3>
-              <p data-i18n="work.p2.body">现在用 Bambu Lab A1 mini，材料主要是 PETG。打印实用的小工具，也打印奇怪的试验。照片待补。</p>
-            </div>
-          </article>
-
-          <article class="card" data-discipline="web" aria-labelledby="work-client-title">
-            <div class="frame is-placeholder">
-              <img src="assets/placeholders/clients.svg" alt="" width="800" height="500">
-              <span class="frame-tag" data-i18n="badge.ph">占位图</span>
-            </div>
-            <div class="card-body">
-              <p class="meta">
-                <span data-i18n="disc.web">网站与开发</span>
-                <span class="dot" aria-hidden="true">·</span>
-                <span data-i18n="time.ongoing">持续</span>
-                <span class="chip" data-i18n="badge.missing">待补</span>
-              </p>
-              <h3 id="work-client-title" data-i18n="work.client.title">给别人做的网站</h3>
-              <p data-i18n="work.client.body">也会接网站。客户和案例名字还没放上来。</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="about" aria-labelledby="about-title">
-      <div class="wrap">
-        <header class="section-head">
-          <p class="kicker"><span class="kicker-mark" aria-hidden="true"></span><span data-i18n="about.kicker">关于</span></p>
-          <h2 id="about-title" data-i18n="about.title">一份按时间排的简历。</h2>
-        </header>
-        <div class="about-grid">
-          <div class="about-copy">
-            <p class="lede" data-i18n="about.lede">Oscar，网上的名字多半是 Sioscar。人在东京，用中文说话，用日语工作。VodeeStudio 不是公司，是他大学学影像时取的名字，一直用到现在。</p>
-            <p class="lede" data-i18n="about.body">做过后期、动画和游戏方面的学习，眼下更多时间在开发和内容制作上。下面的年份是骨架，细节以后补进作品。</p>
-          </div>
-          <div>
-            <h3 class="skills-title" data-i18n="skills.title">常做的事</h3>
-            <ul class="skills">
-              <li data-i18n="skill.1">影像后期、VR</li>
-              <li data-i18n="skill.2">企划、现场协调、中文内容制作</li>
-              <li data-i18n="skill.3">MMD</li>
-              <li data-i18n="skill.4">游戏引擎与实时画面</li>
-              <li data-i18n="skill.5">3D 打印（Bambu Lab A1 mini · PETG）</li>
-              <li data-i18n="skill.6">网站设计与前端</li>
-              <li data-i18n="skill.7">中文、日语</li>
-            </ul>
-          </div>
-        </div>
-        <ol class="timeline">
-          <li>
-            <div class="when" data-i18n="tl.1.when">大学</div>
-            <div>
-              <h3 data-i18n="tl.1.title">取了 VodeeStudio 这个名字</h3>
-              <p data-i18n="tl.1.body">学的是影像和视频制作。名字从那时候留了下来。</p>
-            </div>
-          </li>
-          <li>
-            <div class="when">2016</div>
-            <div>
-              <h3 data-i18n="tl.2.title">VR 真人秀的后期</h3>
-              <p data-i18n="tl.2.body">那一年常被叫做 VR 元年。他参与的是一档 VR 真人秀的后期。</p>
-            </div>
-          </li>
-          <li>
-            <div class="when">2018</div>
-            <div>
-              <h3 data-i18n="tl.3.title">MMD，以及第一次 3D 打印</h3>
-              <p data-i18n="tl.3.body">开始做 MMD 动画，也是第一次接触 3D 打印。</p>
-            </div>
-          </li>
-          <li>
-            <div class="when" data-i18n="tl.4.when">2019 起</div>
-            <div>
-              <h3 data-i18n="tl.4.title">到日本，然后去读游戏</h3>
-              <p data-i18n="tl.4.body">2019 年移居日本，读了两年语言学校，之后在数字好莱坞攻读游戏制作硕士，方向是游戏引擎和 3D 打印。</p>
-            </div>
-          </li>
-          <li>
-            <div class="when" data-i18n="tl.5.when">之后</div>
-            <div>
-              <h3 data-i18n="tl.5.title">没有进大型游戏公司</h3>
-              <p data-i18n="tl.5.body">没有去大型游戏公司做场景设计（卡普康那一类的岗位）。后来在 Fly Media 工作，协助日本电视台的中文内容：企划、现场协调、制作。拍摄地包括中国大陆和台湾。</p>
-            </div>
-          </li>
-          <li>
-            <div class="when">2026</div>
-            <div>
-              <h3 data-i18n="tl.6.title">把重心挪到开发</h3>
-              <p data-i18n="tl.6.body">做了 KINEO.jp，一个即将上线的影像与图片授权站，来源包括东方 IC、图虫和新华社日本。同时重新设计并运营 flymedia.co.jp。</p>
-            </div>
-          </li>
-          <li>
-            <div class="when" data-i18n="tl.7.when">一直</div>
-            <div>
-              <h3 data-i18n="tl.7.title">网站，和打印出来的东西</h3>
-              <p data-i18n="tl.7.body">给别人做网站。也用 Bambu Lab A1 mini 和 PETG 设计、打印实用小工具和一些实验。</p>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section" id="lab" aria-labelledby="lab-title">
-      <div class="wrap">
-        <header class="section-head">
-          <p class="kicker"><span class="kicker-mark" aria-hidden="true"></span><span data-i18n="lab.kicker">实验</span></p>
-          <h2 id="lab-title" data-i18n="lab.title">小工具的位子，先空着。</h2>
-          <p class="lede" data-i18n="lab.lede">这里以后会放很小、很具体的网页工具。先给自己和女朋友用。再往后，也许会有可以收费的小产品。现在只有栏目，没有功能。</p>
-        </header>
-        <ol class="lab-list">
-          <li>
-            <div>
-              <h3 data-i18n="lab.1.title">自己用的工具</h3>
-              <p data-i18n="lab.1.body">拍摄、整理或开发时缺的那一小步。还没开始做。</p>
-            </div>
-            <span class="lab-status" data-i18n="lab.1.status">未开放</span>
-          </li>
-          <li>
-            <div>
-              <h3 data-i18n="lab.2.title">给女朋友的工具</h3>
-              <p data-i18n="lab.2.body">同样先留一个位子。做什么，等真的开始做再写。</p>
-            </div>
-            <span class="lab-status" data-i18n="lab.2.status">未开放</span>
-          </li>
-          <li>
-            <div>
-              <h3 data-i18n="lab.3.title">也许以后会收费的小东西</h3>
-              <p data-i18n="lab.3.body">想过这个可能。还没有名字，也没有价格。</p>
-            </div>
-            <span class="lab-status" data-i18n="lab.3.status">未计划</span>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section" id="contact" aria-labelledby="contact-title">
-      <div class="wrap">
-        <header class="section-head">
-          <p class="kicker"><span class="kicker-mark" aria-hidden="true"></span><span data-i18n="contact.kicker">联络</span></p>
-          <h2 id="contact-title" data-i18n="contact.title">约一件工作，或只是打招呼。</h2>
-          <p class="lede" data-i18n="contact.lede">影像、小网站、打印出来的东西，都可以从这里说起。邮箱还没公开，下面先放已经能找到他的地方。</p>
-        </header>
-        <dl class="channels">
-          <div>
-            <dt data-i18n="contact.email.label">邮箱</dt>
-            <dd>
-              <span data-i18n="contact.email.value">尚未公布</span>
-              <small class="channel-note" data-i18n="contact.email.note">占位。这里不放一个假地址。</small>
-            </dd>
-          </div>
-          <div>
-            <dt data-i18n="contact.place.label">所在</dt>
-            <dd data-i18n="contact.place.value">东京</dd>
-          </div>
-          <div>
-            <dt data-i18n="contact.github.label">GitHub</dt>
-            <dd><a href="https://github.com/Sioscar" target="_blank" rel="noopener noreferrer">Sioscar<span class="vh" data-i18n="link.newtab">（在新标签页打开）</span></a></dd>
-          </div>
-          <div>
-            <dt data-i18n="contact.web.label">正在做的网站</dt>
-            <dd class="channel-links">
-              <a href="https://kineo.jp" target="_blank" rel="noopener noreferrer">KINEO.jp<span class="vh" data-i18n="link.newtab">（在新标签页打开）</span></a>
-              <a href="https://flymedia.co.jp" target="_blank" rel="noopener noreferrer">flymedia.co.jp<span class="vh" data-i18n="link.newtab">（在新标签页打开）</span></a>
-            </dd>
-          </div>
-        </dl>
-      </div>
-    </section>
+  <main class="center">
+    <div class="mark" id="mark">
+      <!-- Logo slot: swap this box for <img class="logo" src="assets/logo.svg" alt=""> when the file arrives. -->
+      <span class="logo-slot" role="img" data-i18n-aria="home.logo.aria" aria-label="标志待放入">LOGO</span>
+      <h1 class="word"><span data-scramble data-glyphs="latin" data-final="VODEE">VODEE</span></h1>
+      <p class="sub"><span data-scramble data-glyphs="latin" data-final="VodeeStudio">VodeeStudio</span></p>
+    </div>
+    <a class="enter" id="enter" href="v1/" data-i18n-aria="home.enter.aria" aria-label="进入工作室">
+      <span class="enter-shine" aria-hidden="true"></span>
+      <span class="enter-fill" aria-hidden="true"></span>
+      <span class="enter-dots" aria-hidden="true"></span>
+      <span class="enter-sheen" aria-hidden="true"></span>
+      <span class="enter-label">enter</span>
+    </a>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <p data-i18n="footer.rights">© 2026 VodeeStudio · 东京</p>
-      <p data-i18n="footer.draft">设计初稿。旧标志、成片和照片还没放进来。</p>
-    </div>
-  </footer>
+  <div class="pile" id="pile">
+    <button type="button" class="pile-hit" id="pile-hit" aria-expanded="false" data-i18n-aria="home.folders.open" aria-label="打开作品夹"></button>
+    <a class="slip" style="--i:0" href="v1/#works">
+      <img src="assets/placeholders/vr.svg" alt="">
+      <span data-i18n="home.folder.video">影像/VR</span>
+      <i data-i18n="home.ph">占位</i>
+    </a>
+    <a class="slip" style="--i:1" href="v1/#works">
+      <img src="assets/placeholders/print-bench.svg" alt="">
+      <span data-i18n="home.folder.print">3D打印</span>
+      <i data-i18n="home.ph">占位</i>
+    </a>
+    <a class="slip" style="--i:2" href="v1/#works">
+      <img src="assets/placeholders/game.svg" alt="">
+      <span data-i18n="home.folder.game">游戏</span>
+      <i data-i18n="home.ph">占位</i>
+    </a>
+    <a class="slip" style="--i:3" href="v1/#works">
+      <img src="assets/placeholders/kineo.svg" alt="">
+      <span data-i18n="home.folder.web">网页</span>
+      <i data-i18n="home.ph">占位</i>
+    </a>
+  </div>
 
   <script src="js/i18n.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/home.js"></script>
 </body>
 </html>

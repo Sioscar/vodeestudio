@@ -1,8 +1,8 @@
 # VodeeStudio
 
-Oscar（Sioscar）在东京的一人工作室，网站第一版设计稿。正文是中文，页眉可以切到日文。英文以后再加。
+Oscar（Sioscar）在东京的一人工作室。首页是一个可玩的入口；简历、作品和说明在 `/v1/`。
 
-A static first draft of the studio site. No build step and no backend. The same files work on GitHub Pages, including the project-site subpath `https://sioscar.github.io/vodeestudio/`, and later at the domain root on Cloudflare Pages (`vodee.net`).
+The homepage is a dark, playable entrance (shader, scramble, image trail). The earlier formal draft stays at `/v1/` for comparison. No build step. The same files work on GitHub Pages under `https://sioscar.github.io/vodeestudio/` and later at the domain root (`vodee.net`).
 
 ## Preview locally
 
@@ -17,7 +17,7 @@ Open `http://127.0.0.1:8000/`. To imitate the GitHub project URL, serve the pare
 The site is the repository root. `.nojekyll` is included so GitHub Pages does not run Jekyll.
 
 1. Settings → Pages → Build and deployment → **Deploy from a branch**.
-2. Branch: **`main`**, folder: **`/ (root)`**. Save.
+2. Branch: **`cursor/vodeestudio-draft-6aee`** while this draft is only on the pull request. `main` does not contain the site until the pull request merges. After merge, switch the branch to **`main`**. Folder: **`/ (root)`**. Save.
 3. The site is `https://sioscar.github.io/vodeestudio/` after a minute or two.
 
 Do not add a `CNAME` file while this draft should stay on `github.io`. A `CNAME` would point Pages at `vodee.net` before DNS is ready.
