@@ -191,6 +191,16 @@ html[data-lang="ja"] {
   flex: none;
 }
 
+.brand-logo {
+  display: block;
+  width: clamp(7.2rem, 22vw, 9.4rem);
+  aspect-ratio: 2812 / 1257;
+  background: var(--ink);
+  -webkit-mask: url("../assets/logo/vodee-logo.svg") center / contain no-repeat;
+  mask: url("../assets/logo/vodee-logo.svg") center / contain no-repeat;
+  mask-mode: alpha;
+}
+
 .brand-type {
   display: flex;
   flex-direction: column;

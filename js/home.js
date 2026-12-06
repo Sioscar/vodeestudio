@@ -145,52 +145,49 @@
     link.addEventListener("blur", off);
   });
 
+  /* Background: "Shader Animation" by Ali Imam (designali-in).
+     https://21st.dev/@designali-in/components/shader-animation
+     The component's license is listed as unknown. This is a vanilla WebGL
+     port of that fragment shader and its per-frame time step (+= 0.05).
+     The rings are not driven by the pointer. */
   var canvas = document.getElementById("stage");
   var gl = null;
   var shaderFrame = 0;
-  var mouse = { x: 0.5, y: 0.48, tx: 0.5, ty: 0.48, amp: 0, tamp: 0 };
-  var start = performance.now();
+  var shaderTime = 1.0;
   var draw = function () {};
 
   function bootShader() {
     if (reduced) return;
-    gl = canvas.getContext("webgl", { antialias: false, alpha: false, powerPreference: "low-power" });
+    gl = canvas.getContext("webgl", { antialias: true, alpha: false, powerPreference: "low-power" });
     if (!gl) return;
     function compile(type, source) {
       var shader = gl.createShader(type);
       gl.shaderSource(shader, source);
       gl.compileShader(shader);
-      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) return null;
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+        console.warn(gl.getShaderInfoLog(shader));
+        return null;
+      }
       return shader;
     }
     var vs = compile(gl.VERTEX_SHADER, "attribute vec2 a;void main(){gl_Position=vec4(a,0.0,1.0);}");
     var fs = compile(gl.FRAGMENT_SHADER, [
+      "#define TWO_PI 6.2831853072",
+      "#define PI 3.14159265359",
       "precision highp float;",
-      "uniform vec2 uRes;",
-      "uniform vec2 uMouse;",
-      "uniform float uTime;",
-      "uniform float uAmp;",
-      "void main(){",
-      "  vec2 p=(gl_FragCoord.xy-uMouse)/uRes.y;",
-      "  float d=length(p);",
-      "  float t=uTime;",
-      "  float r1=pow(0.5+0.5*sin(d*42.0-t*2.1),14.0);",
-      "  float r2=pow(0.5+0.5*sin(d*22.0-t*1.25+1.3),9.0);",
-      "  float r3=pow(0.5+0.5*sin(d*64.0-t*2.8+0.4),20.0);",
-      "  float ang=atan(p.y,p.x);",
-      "  vec3 teal=vec3(0.22,0.86,0.78);",
-      "  vec3 coral=vec3(1.0,0.36,0.46);",
-      "  vec3 amber=vec3(0.98,0.74,0.38);",
-      "  vec3 col=vec3(0.025,0.02,0.04);",
-      "  float fall=exp(-d*1.15);",
-      "  col+=teal*r1*fall;",
-      "  col+=coral*r2*(0.35+0.65*fall);",
-      "  col+=amber*r3*exp(-d*1.8);",
-      "  col+=mix(teal,coral,0.5+0.5*sin(ang*2.0+t*0.35))*0.08*fall;",
-      "  col+=vec3(0.95,0.9,1.0)*exp(-d*9.0)*(0.12+uAmp);",
-      "  float n=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);",
-      "  col+=(n-0.5)*0.035;",
-      "  gl_FragColor=vec4(col,1.0);",
+      "uniform vec2 resolution;",
+      "uniform float time;",
+      "void main(void) {",
+      "  vec2 uv = (gl_FragCoord.xy * 2.0 - resolution.xy) / min(resolution.x, resolution.y);",
+      "  float t = time * 0.05;",
+      "  float lineWidth = 0.002;",
+      "  vec3 color = vec3(0.0);",
+      "  for (int j = 0; j < 3; j++) {",
+      "    for (int i = 0; i < 5; i++) {",
+      "      color[j] += lineWidth * float(i * i) / abs(fract(t - 0.01 * float(j) + float(i) * 0.01) * 5.0 - length(uv) + mod(uv.x + uv.y, 0.2));",
+      "    }",
+      "  }",
+      "  gl_FragColor = vec4(color[0], color[1], color[2], 1.0);",
       "}"
     ].join("\n"));
     if (!vs || !fs) { gl = null; return; }
@@ -206,10 +203,8 @@
     var loc = gl.getAttribLocation(prog, "a");
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    var uRes = gl.getUniformLocation(prog, "uRes");
-    var uMouse = gl.getUniformLocation(prog, "uMouse");
-    var uTime = gl.getUniformLocation(prog, "uTime");
-    var uAmp = gl.getUniformLocation(prog, "uAmp");
+    var uRes = gl.getUniformLocation(prog, "resolution");
+    var uTime = gl.getUniformLocation(prog, "time");
 
     function resize() {
       var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -222,30 +217,19 @@
       gl.viewport(0, 0, canvas.width, canvas.height);
     }
 
-    draw = function (now) {
+    draw = function () {
       shaderFrame = 0;
       if (hidden || reduced || !gl) return;
       resize();
-      mouse.x += (mouse.tx - mouse.x) * 0.08;
-      mouse.y += (mouse.ty - mouse.y) * 0.08;
-      mouse.amp += (mouse.tamp - mouse.amp) * 0.08;
-      mouse.tamp *= 0.96;
+      shaderTime += 0.05;
       gl.uniform2f(uRes, canvas.width, canvas.height);
-      gl.uniform2f(uMouse, mouse.x * canvas.width, (1 - mouse.y) * canvas.height);
-      gl.uniform1f(uTime, (now - start) / 1000);
-      gl.uniform1f(uAmp, mouse.amp);
+      gl.uniform1f(uTime, shaderTime);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
       shaderFrame = requestAnimationFrame(draw);
     };
     window.addEventListener("resize", resize);
     resize();
     shaderFrame = requestAnimationFrame(draw);
-  }
-
-  function pointFromEvent(e) {
-    mouse.tx = e.clientX / Math.max(1, window.innerWidth);
-    mouse.ty = e.clientY / Math.max(1, window.innerHeight);
-    mouse.tamp = Math.min(1, mouse.tamp + 0.35);
   }
 
   var trail = document.getElementById("trail");
@@ -294,13 +278,20 @@
   }
 
   window.addEventListener("pointermove", function (e) {
-    pointFromEvent(e);
     if (e.pointerType === "mouse") spawn(e.clientX, e.clientY);
   }, { passive: true });
   window.addEventListener("pointerdown", function (e) {
-    pointFromEvent(e);
     spawn(e.clientX, e.clientY);
   }, { passive: true });
+
+  var logoArt = document.getElementById("logo-art");
+  if (logoArt && finePointer && !reduced) {
+    window.addEventListener("pointermove", function (e) {
+      var dx = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 16;
+      var dy = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 10;
+      logoArt.style.transform = "translate(" + dx.toFixed(2) + "px," + dy.toFixed(2) + "px)";
+    }, { passive: true });
+  }
 
   var enter = document.getElementById("enter");
   if (finePointer && !reduced) {
