@@ -1,0 +1,43 @@
+/* Liquid glass, after "Liquid Glass Button" by Ali Imam (designali-in).
+   https://21st.dev/@designali-in/components/liquid-glass-button
+   License listed as unknown.
+   The frosted layer below is the fallback. js/glass.js adds an SVG
+   displacement lens only where backdrop-filter can take a filter URL
+   (Chromium). Safari and Firefox keep the blur, saturate, rim, and tint,
+   so the label stays readable over a moving background. */
+
+.glass {
+  position: relative;
+  color: #f6f1e8;
+  background: rgba(8, 8, 12, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.14),
+    inset 1px 0 0 rgba(255, 255, 255, 0.16),
+    inset -1px 0 0 rgba(255, 255, 255, 0.08),
+    0 10px 28px rgba(0, 0, 0, 0.38);
+  -webkit-backdrop-filter: blur(12px) saturate(1.75) brightness(1.06);
+  backdrop-filter: blur(12px) saturate(1.75) brightness(1.06);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.46), rgba(255, 255, 255, 0.05) 36%, transparent 58%);
+}
+
+.glass > * {
+  position: relative;
+  z-index: 1;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background: rgba(8, 8, 12, 0.82);
+  }
+}

@@ -1,0 +1,343 @@
+/* Homepage tokens. The formal draft keeps its own palette in tokens.css. */
+
+:root {
+  color-scheme: dark;
+  --void: #07060a;
+  --ink: #f6f1e8;
+  --muted: #c9c1b4;
+  --teal: #5eead4;
+  --coral: #ff6b81;
+  --amber: #f5c16c;
+  --paper: #f3efe6;
+  --paper-ink: #1b1914;
+  --slot: #e8a090;
+  --font-display: "Fraunces", "Iowan Old Style", Palatino, "Noto Serif SC", "Noto Serif JP", serif;
+  --font-ui: "Outfit", "Noto Sans SC", "Noto Sans JP", "PingFang SC", "Hiragino Sans", sans-serif;
+  --font-noise: "Outfit", "Noto Sans JP", "Noto Sans SC", ui-monospace, monospace;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  overflow: hidden;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  background: #000;
+}
+
+button, a { font: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 20;
+  background: var(--ink);
+  color: var(--void);
+  text-decoration: none;
+  padding: 0.5rem 0.8rem;
+  border-radius: 999px;
+}
+
+.skip:focus { top: 0.75rem; }
+
+.stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+
+.trail { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+
+.ghost {
+  position: fixed;
+  width: 104px;
+  height: 72px;
+  margin: -36px 0 0 -52px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(246, 241, 232, 0.35);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+  background: #1a1720;
+  opacity: 0;
+  transform: translate(var(--dx, 0), var(--dy, 0)) rotate(var(--rot, 0deg)) scale(0.72);
+  transition: opacity 0.35s ease, transform 0.9s ease;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.ghost.is-on {
+  opacity: 1;
+  transform: translate(var(--dx, 0), var(--dy, 0)) rotate(var(--rot, 0deg)) scale(1);
+}
+
+.ghost.is-out {
+  opacity: 0;
+  transform: translate(var(--dx, 0), calc(var(--dy, 0px) - 18px)) rotate(var(--rot, 0deg)) scale(0.9);
+}
+
+.ghost img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ghost b {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  background: var(--paper);
+  color: var(--paper-ink);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  padding: 0 0.3rem;
+}
+
+.top {
+  position: fixed;
+  z-index: 6;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1.1rem 0;
+}
+
+.nav {
+  display: flex;
+  flex: 1;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.nav a {
+  color: var(--ink);
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-noise);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  font-size: 0.95rem;
+  opacity: 0.86;
+}
+
+.nav a:hover,
+.nav a:focus-visible { opacity: 1; color: var(--teal); }
+
+.lang {
+  display: inline-flex;
+  border: 1px solid rgba(246, 241, 232, 0.35);
+  border-radius: 999px;
+  overflow: hidden;
+  flex: none;
+}
+
+.lang button {
+  min-width: 44px;
+  min-height: 36px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.lang button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--void);
+}
+
+.center {
+  position: relative;
+  z-index: 3;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.6rem;
+  padding: 5.5rem 1rem 7rem;
+  pointer-events: none;
+}
+
+.logo-lockup, .enter, .pile, .top { pointer-events: auto; }
+
+.logo-lockup {
+  position: relative;
+  z-index: 5;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.logo-art {
+  display: block;
+  width: min(88vw, 46rem);
+  aspect-ratio: 2449 / 968;
+  color: var(--ink);
+  background: currentColor;
+  -webkit-mask: url("../assets/logo/vodee-mark.svg") center / contain no-repeat;
+  mask: url("../assets/logo/vodee-mark.svg") center / contain no-repeat;
+  mask-mode: alpha;
+  clip-path: inset(0 100% 0 0);
+  filter: drop-shadow(0 0 18px rgba(246, 241, 232, 0.38));
+  animation: logo-draw 1.25s cubic-bezier(0.7, 0.05, 0.2, 1) forwards;
+}
+
+@keyframes logo-draw {
+  to { clip-path: inset(0 0 0 0); }
+}
+
+.enter {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 9.5rem;
+  min-height: 3.15rem;
+  padding: 0.7rem 1.8rem;
+  border-radius: 999px;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: 0.22em;
+  text-indent: 0.22em;
+  text-transform: lowercase;
+  font-weight: 600;
+  transition: transform 0.18s ease;
+}
+
+.enter-label { position: relative; z-index: 1; }
+
+.enter:hover { color: white; }
+
+.pile {
+  --spread: 118px;
+  position: fixed;
+  z-index: 6;
+  right: 1.1rem;
+  bottom: 1.1rem;
+  width: 112px;
+  height: 146px;
+}
+
+.slip {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 112px;
+  height: 146px;
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+  text-decoration: none;
+  border-radius: 12px 12px 10px 10px;
+  overflow: hidden;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.38);
+  transform: rotate(calc((var(--i) - 1.5) * 7deg)) translate(calc(var(--i) * -3px), calc(var(--i) * -2px));
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.slip img {
+  width: 100%;
+  height: 92px;
+  object-fit: cover;
+  display: block;
+  background: #e6dfd2;
+}
+
+.slip span {
+  padding: 0.35rem 0.45rem 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.slip i {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 700;
+  background: var(--paper);
+  color: var(--paper-ink);
+  border: 1px solid var(--paper-ink);
+  padding: 0 0.25rem;
+}
+
+.pile.is-open .slip {
+  transform: translate(calc((var(--i) - 3) * var(--spread)), -20px) rotate(calc((var(--i) - 1.5) * 3deg));
+}
+
+.pile-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: none;
+}
+
+.js .pile:not(.is-open) .pile-hit { pointer-events: auto; }
+
+.pile.is-open .pile-hit { pointer-events: none; }
+
+@media (max-width: 720px) {
+  .pile { --spread: 84px; }
+}
+
+@media (max-width: 420px) {
+  .pile { --spread: 66px; width: 78px; height: 104px; }
+  .slip { width: 78px; height: 104px; }
+  .slip img { height: 62px; }
+  .logo-art { width: min(92vw, 46rem); }
+  .nav a { font-size: 0.82rem; letter-spacing: 0.04em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage { display: none; }
+  .enter { transition: none; }
+  .slip { transition: none; }
+  .ghost { display: none; }
+  .logo-art {
+    animation: none;
+    filter: none;
+    clip-path: none;
+  }
+  body {
+    background:
+      radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.85) 0 1.5px, transparent 2px),
+      repeating-radial-gradient(circle at 50% 50%, transparent 0 18px, rgba(255, 45, 85, 0.55) 19px 20px, transparent 21px 36px),
+      repeating-radial-gradient(circle at 50% 50%, transparent 0 22px, rgba(45, 123, 255, 0.4) 23px 24px, transparent 25px 42px),
+      #000;
+  }
+}
+
+@media (forced-colors: active) {
+  .enter-fill { background: Canvas; }
+  .logo-slot, .slip, .lang { border: 1px solid CanvasText; }
+}
