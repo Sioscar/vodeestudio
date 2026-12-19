@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#f4f4f2">
+  <title>Vodee</title>
+  <meta name="description" content="Vodee — code, visual, making.">
+  <link rel="icon" href="../assets/logo/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/v2.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="stage" aria-hidden="true"></canvas>
+
+  <div class="overlay" id="overlay">
+    <div class="hero" id="hero">
+      <img class="mark" src="../assets/logo/vodee-mark.svg" alt="Vodee" width="220" height="87">
+      <p class="hint">scroll</p>
+    </div>
+
+    <p class="label" id="label" hidden></p>
+
+    <nav class="dots" id="dots" aria-label="Sections">
+      <button type="button" data-beat="0" aria-label="Hero" aria-current="true"></button>
+      <button type="button" data-beat="1" aria-label="Code / Web"></button>
+      <button type="button" data-beat="2" aria-label="Design / Visual"></button>
+      <button type="button" data-beat="3" aria-label="3D / Making"></button>
+      <button type="button" data-beat="4" aria-label="Landing"></button>
+    </nav>
+
+    <footer class="links" id="links" hidden>
+      <a href="../v1/#works">Works</a>
+      <a href="../v1/#about">About</a>
+      <a href="../v1/#lab">Lab</a>
+      <a href="mailto:alpha@vodee.net">alpha@vodee.net</a>
+    </footer>
+  </div>
+
+  <div class="track" id="track" aria-hidden="true">
+    <section data-beat="0"></section>
+    <section data-beat="1"></section>
+    <section data-beat="2"></section>
+    <section data-beat="3"></section>
+    <section data-beat="4"></section>
+  </div>
+
+  <noscript>
+    <p class="noscript">This prototype needs JavaScript and WebGL.</p>
+  </noscript>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
